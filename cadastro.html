@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=visibility_off" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <title>Cadastro - Portal UEPA</title>
+    <style>
+        :root {
+            --azul-uepa: #2E3092;
+            --cinza-fundo: #f4f7f6;
+            --branco: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cinza-fundo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .login-container {
+            background-color: var(--branco);
+            width: 100%;
+            max-width: 380px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--azul-uepa);
+        }
+
+        h2 {
+            color: var(--azul-uepa);
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--azul-uepa);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #1e206b;
+        }
+
+        .links-auxiliares {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .links-auxiliares a {
+            color: var(--azul-uepa);
+            text-decoration: none;
+        }
+
+        .footer-uepa {
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <div style="font-weight: bold; color: #2E3092; font-size: 24px;">UEPA</div>
+        <div style="font-size: 10px; color: #666;">Universidade do Estado do Pará</div>
+    </div>
+
+    <h2>Faça o seu cadastro</h2>
+
+    <form id="formCadastro">
+        <label for="email">Email institucional</label>
+        <input type="email" id="email" placeholder="Digite seu email" required>
+
+        <label for="matricula">Número de Matrícula</label>
+        <input type="number" id="matricula" placeholder="Digite sua matrícula" required>
+
+        <label for="senha">Senha</label>
+        <div style="position: relative; width: 100%;">
+            <input type="password" id="senha" placeholder="Digite sua senha" required>
+            <span id="olho_aperto_1" class="material-symbols-outlined"
+                    onclick="toggleSenha('#senha', '#olho_aperto_1', '#olho_fechado_1')"
+                    style="position: absolute; right: 12px; top: 12px; cursor: pointer; color: #666; user-select: none; font-size: 22px;">
+                    visibility
+                </span>
+                <span id="olho_fechado_1" class="material-symbols-outlined"
+                    onclick="toggleSenha('#senha', '#olho_aperto_1', '#olho_fechado_1')"
+                    style="position: absolute; right: 12px; top: 12px; cursor: pointer; color: #666; user-select: none; display: none; font-size: 22px;">
+                    visibility_off
+                </span>
+        </div>
+
+
+            <label for="confirmeSenha">Confirme a Senha</label>
+        <div style="position: relative; width: 100%;">
+            <input type="password" id="confirmeSenha" placeholder="Confirme sua senha" required>
+             <span id="olho_aperto_2" class="material-symbols-outlined"
+                    onclick="toggleSenha('#confirmeSenha', '#olho_aperto_2', '#olho_fechado_2')"
+                    style="position: absolute; right: 12px; top: 12px; cursor: pointer; color: #666; user-select: none; font-size: 22px;">
+                    visibility
+                </span>
+                <span id="olho_fechado_2" class="material-symbols-outlined"
+                    onclick="toggleSenha('#confirmeSenha', '#olho_aperto_2', '#olho_fechado_2')"
+                    style="position: absolute; right: 12px; top: 12px; cursor: pointer; color: #666; user-select: none; display: none; font-size: 22px;">
+                    visibility_off
+                </span>
+        </div>
+
+        <button type="button" onclick="realizarCadastro()">CADASTRAR</button>
+    </form>
+
+    <div class="links-auxiliares">
+        <a href="login.html">Já tem uma conta? Faça login</a>
+    </div>
+
+    <div class="footer-uepa">
+        &copy; 2026 - Diretoria de Serviços de Processamento de Dados
+    </div>
+</div>
+
+<div id="custom-alert-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; width:320px; border-radius:8px; overflow:hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.3); border-top: 5px solid #2E3092; text-align:center; padding:20px;">
+        <h3 id="alert-title" style="color:#2E3092; margin-top:0;">Aviso</h3>
+        <p id="alert-message" style="color:#555; font-size:14px; margin-bottom:20px; line-height:1.5;"></p>
+        <button onclick="fecharAlerta()" style="background:#2E3092; color:white; border:none; padding:10px 25px; border-radius:4px; cursor:pointer; font-weight:bold; width:100%;">OK</button>
+    </div>
+</div>
+
+<script src="cadastro.js"></script>
+
+
+ <div id="custom-alert-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+    
+    <div style="background:white; width:320px; border-radius:8px; overflow:hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.3); border-top: 5px solid #2E3092; text-align:center; padding:20px;">
+        <h3 id="alert-title" style="color:#2E3092; margin-top:0;">Aviso</h3>
+        <p id="alert-message" style="color:#555; font-size:14px; margin-bottom:20px; line-height:1.5;"></p>
+        <button onclick="fecharAlerta()" style="background:#2E3092; color:white; border:none; padding:10px 25px; border-radius:4px; cursor:pointer; font-weight:bold; width:100%;">OK</button>
+    </div>
+    </div>
+
+
+</body>
+</html>
